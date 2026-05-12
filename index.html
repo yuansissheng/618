@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<!-- saved from url=(0061)file:///C:/Users/HP/WorkBuddy/2026-05-12-task-1/618-quiz.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>618消费类型测试 - 你是哪类韭菜？</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 50%, #0d2137 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* 动画粒子背景 */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(74, 158, 255, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* 首页 */
+        .home-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .home-content {
+            padding: 40px 20px;
+        }
+
+        .home-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(74, 158, 255, 0.2), rgba(0, 212, 255, 0.1));
+            border: 1px solid rgba(74, 158, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9em;
+            color: #4a9eff;
+            margin-bottom: 30px;
+        }
+
+        .home-title {
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4a9eff 0%, #00d4ff 50%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(74, 158, 255, 0.3)); }
+            50% { filter: drop-shadow(0 0 40px rgba(74, 158, 255, 0.6)); }
+        }
+
+        .home-subtitle {
+            font-size: 1.3em;
+            color: #8cb4d6;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .home-emoji {
+            font-size: 4em;
+            margin: 30px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .home-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(74, 158, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(74, 158, 255, 0.4);
+            background: rgba(74, 158, 255, 0.08);
+        }
+
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .feature-text {
+            font-size: 0.9em;
+            color: #8cb4d6;
+        }
+
+        .start-btn {
+            display: inline-block;
+            padding: 20px 60px;
+            font-size: 1.3em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4a9eff, #00d4ff);
+            color: #0a1628;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(74, 158, 255, 0.3);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 50px rgba(74, 158, 255, 0.5);
+        }
+
+        .home-footer {
+            margin-top: 50px;
+            color: #4a6a8a;
+            font-size: 0.85em;
+        }
+
+        /* 顶部装饰 */
+        .header-decoration {
+            text-align: center;
+            padding: 30px 0 20px;
+        }
+
+        .header-decoration::before,
+        .header-decoration::after {
+            content: '◆';
+            color: #4a9eff;
+            margin: 0 15px;
+            font-size: 12px;
+        }
+
+        /* 测试页面 */
+        .quiz-page {
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quiz-page.active {
+            display: block;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(74, 158, 255, 0.15) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4a9eff 0%, #00d4ff 50%, #4a9eff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(74, 158, 255, 0.3);
+        }
+
+        .hero-title .subtitle {
+            font-size: 1.2em;
+            color: #8cb4d6;
+            margin-bottom: 10px;
+        }
+
+        .hero-title .emoji-row {
+            font-size: 2em;
+            margin: 20px 0;
+        }
+
+        /* 问题卡片 */
+        .question-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(74, 158, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #4a9eff, transparent);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #4a9eff, #00d4ff);
+            color: #0a1628;
+            font-weight: bold;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: #e8f4ff;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(74, 158, 255, 0.15);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .option:hover {
+            background: rgba(74, 158, 255, 0.1);
+            border-color: rgba(74, 158, 255, 0.4);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(74, 158, 255, 0.2);
+            border-color: #4a9eff;
+            box-shadow: 0 0 20px rgba(74, 158, 255, 0.2);
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(74, 158, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            color: #4a9eff;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-letter {
+            background: linear-gradient(135deg, #4a9eff, #00d4ff);
+            color: #0a1628;
+        }
+
+        .option-text {
+            font-size: 1em;
+            color: #c8dff0;
+            flex-grow: 1;
+        }
+
+        .option-score {
+            font-size: 0.85em;
+            color: #4a9eff;
+            background: rgba(74, 158, 255, 0.1);
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        /* 进度条 */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4a9eff, #00d4ff);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #6a8db3;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        /* 提交按钮 */
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4a9eff, #00d4ff);
+            color: #0a1628;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(74, 158, 255, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #3a5a7c;
+            color: #6a8db3;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* 结果页面 */
+        .result-page {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .result-page.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .result-total {
+            font-size: 4em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4a9eff, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+        }
+
+        .result-label {
+            font-size: 1.2em;
+            color: #8cb4d6;
+            margin-bottom: 10px;
+        }
+
+        .result-type {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .result-type.羊毛党 {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(76, 175, 80, 0.1));
+            border: 2px solid #4caf50;
+            color: #81c784;
+        }
+
+        .result-type.理性消费者 {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.2), rgba(33, 150, 243, 0.1));
+            border: 2px solid #2196f3;
+            color: #64b5f6;
+        }
+
+        .result-type.优质韭菜 {
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.2), rgba(255, 152, 0, 0.1));
+            border: 2px solid #ff9800;
+            color: #ffb74d;
+        }
+
+        .result-type.冤大头 {
+            background: linear-gradient(135deg, rgba(244, 67, 54, 0.2), rgba(244, 67, 54, 0.1));
+            border: 2px solid #f44336;
+            color: #e57373;
+        }
+
+        .result-emoji {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        .result-description {
+            font-size: 1.1em;
+            color: #a8c5e0;
+            line-height: 1.8;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            border: 1px solid rgba(74, 158, 255, 0.1);
+        }
+
+        .result-tip {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(74, 158, 255, 0.1);
+            border-radius: 10px;
+            color: #8cb4d6;
+            font-size: 0.95em;
+        }
+
+        .restart-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            background: transparent;
+            border: 2px solid #4a9eff;
+            color: #4a9eff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            background: rgba(74, 158, 255, 0.1);
+        }
+
+        .back-home-btn {
+            margin-top: 15px;
+            padding: 12px 30px;
+            font-size: 1em;
+            background: transparent;
+            border: 1px solid rgba(74, 158, 255, 0.3);
+            color: #6a8db3;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-home-btn:hover {
+            border-color: #4a9eff;
+            color: #4a9eff;
+        }
+
+        /* 评分说明 */
+        .score-legend {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(74, 158, 255, 0.1);
+        }
+
+        .score-legend h3 {
+            color: #4a9eff;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(74, 158, 255, 0.1);
+            color: #a8c5e0;
+            font-size: 0.95em;
+        }
+
+        .score-item:last-child {
+            border-bottom: none;
+        }
+
+        .score-range {
+            color: #4a9eff;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #4a6a8a;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div class="particles" id="particles"><div class="particle" style="left: 34.1183%; animation-delay: 13.7023s; animation-duration: 16.4695s;"></div><div class="particle" style="left: 40.386%; animation-delay: 9.06402s; animation-duration: 23.6664s;"></div><div class="particle" style="left: 49.4577%; animation-delay: 1.11358s; animation-duration: 22.9532s;"></div><div class="particle" style="left: 77.6283%; animation-delay: 1.96865s; animation-duration: 22.1841s;"></div><div class="particle" style="left: 5.97999%; animation-delay: 3.98401s; animation-duration: 20.7186s;"></div><div class="particle" style="left: 82.1598%; animation-delay: 8.02224s; animation-duration: 17.2123s;"></div><div class="particle" style="left: 19.214%; animation-delay: 6.37665s; animation-duration: 20.5577s;"></div><div class="particle" style="left: 13.1839%; animation-delay: 12.8655s; animation-duration: 21.2616s;"></div><div class="particle" style="left: 35.0485%; animation-delay: 1.82611s; animation-duration: 24.7008s;"></div><div class="particle" style="left: 29.7026%; animation-delay: 6.08029s; animation-duration: 18.3246s;"></div><div class="particle" style="left: 34.9053%; animation-delay: 8.82563s; animation-duration: 22.5634s;"></div><div class="particle" style="left: 45.2428%; animation-delay: 1.62624s; animation-duration: 17.3748s;"></div><div class="particle" style="left: 39.8545%; animation-delay: 5.33217s; animation-duration: 22.0759s;"></div><div class="particle" style="left: 70.8183%; animation-delay: 3.58932s; animation-duration: 19.5599s;"></div><div class="particle" style="left: 34.8494%; animation-delay: 10.375s; animation-duration: 22.056s;"></div><div class="particle" style="left: 84.0242%; animation-delay: 0.99688s; animation-duration: 19.489s;"></div><div class="particle" style="left: 23.0573%; animation-delay: 12.0327s; animation-duration: 18.8089s;"></div><div class="particle" style="left: 90.6705%; animation-delay: 7.40589s; animation-duration: 18.1829s;"></div><div class="particle" style="left: 61.0772%; animation-delay: 11.6324s; animation-duration: 15.9423s;"></div><div class="particle" style="left: 14.7089%; animation-delay: 2.10166s; animation-duration: 19.6675s;"></div><div class="particle" style="left: 36.9152%; animation-delay: 8.45333s; animation-duration: 21.2676s;"></div><div class="particle" style="left: 86.8876%; animation-delay: 8.77656s; animation-duration: 23.0772s;"></div><div class="particle" style="left: 23.8086%; animation-delay: 11.1028s; animation-duration: 24.642s;"></div><div class="particle" style="left: 81.356%; animation-delay: 2.01846s; animation-duration: 24.1254s;"></div><div class="particle" style="left: 0.0149464%; animation-delay: 13.8331s; animation-duration: 23.9485s;"></div><div class="particle" style="left: 30.3803%; animation-delay: 2.70667s; animation-duration: 15.3932s;"></div><div class="particle" style="left: 6.92703%; animation-delay: 2.88651s; animation-duration: 18.3781s;"></div><div class="particle" style="left: 43.552%; animation-delay: 8.2941s; animation-duration: 23.7367s;"></div><div class="particle" style="left: 69.1949%; animation-delay: 13.179s; animation-duration: 19.0606s;"></div><div class="particle" style="left: 65.7231%; animation-delay: 1.96514s; animation-duration: 18.451s;"></div></div>
+
+    <div class="container">
+        <!-- 首页 -->
+        <div class="home-page" id="homePage">
+            <div class="home-content">
+                <div class="home-badge">🎯 618 特别企划</div>
+
+                <h1 class="home-title">你是 618<br>哪类"韭菜"？</h1>
+
+                <p class="home-subtitle">
+                    5道题测出你的消费类型<br>
+                    看看你是羊毛党还是冤大头
+                </p>
+
+                <div class="home-emoji">🌿 💰 🎯 💸 🛒</div>
+
+                <div class="home-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">⏱️</div>
+                        <div class="feature-text">仅需5分钟</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-text">扫码即测</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔍</div>
+                        <div class="feature-text">深度分析</div>
+                    </div>
+                </div>
+
+                <button class="start-btn" onclick="startTest()">
+                    开始测试 →
+                </button>
+
+                <div class="home-footer">
+                    <p>618 消费类型测试 · 仅供参考娱乐</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 测试页面 -->
+        <div class="quiz-page" id="quizPage">
+            <div class="header-decoration">
+                <span style="color: #4a9eff;">618 消费等级测试</span>
+            </div>
+
+            <div class="hero-section">
+                <div class="hero-title">
+                    <h1>你是 618 的哪类"韭菜"？</h1>
+                    <p class="subtitle">5分钟测出你的消费类型</p>
+                    <div class="emoji-row">🌿 💰 🛒 📊 🎯</div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <p class="progress-text" id="progressText">第 1/5 题</p>
+            </div>
+
+            <!-- 问题1 -->
+            <div class="question-card" data-question="1">
+                <span class="question-number">第 1 题</span>
+                <p class="question-text">你去年 618 花了多少钱？</p>
+                <div class="options">
+                    <div class="option" data-value="1" onclick="selectOption(1, 1)">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">不到 500 元</span>
+                        <span class="option-score">1 分</span>
+                    </div>
+                    <div class="option" data-value="2" onclick="selectOption(1, 2)">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">500-2000 元</span>
+                        <span class="option-score">2 分</span>
+                    </div>
+                    <div class="option" data-value="3" onclick="selectOption(1, 3)">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">2000-5000 元</span>
+                        <span class="option-score">3 分</span>
+                    </div>
+                    <div class="option" data-value="4" onclick="selectOption(1, 4)">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">5000 元以上</span>
+                        <span class="option-score">4 分</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 问题2 -->
+            <div class="question-card" data-question="2">
+                <span class="question-number">第 2 题</span>
+                <p class="question-text">你收到优惠券后通常会怎么做？</p>
+                <div class="options">
+                    <div class="option" data-value="1" onclick="selectOption(2, 1)">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">直接忽略</span>
+                        <span class="option-score">1 分</span>
+                    </div>
+                    <div class="option" data-value="2" onclick="selectOption(2, 2)">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">有需要才用</span>
+                        <span class="option-score">2 分</span>
+                    </div>
+                    <div class="option" data-value="3" onclick="selectOption(2, 3)">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">为了用优惠券而买东西</span>
+                        <span class="option-score">3 分</span>
+                    </div>
+                    <div class="option" data-value="4" onclick="selectOption(2, 4)">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">不把优惠券用掉就觉得亏了</span>
+                        <span class="option-score">4 分</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 问题3 -->
+            <div class="question-card" data-question="3">
+                <span class="question-number">第 3 题</span>
+                <p class="question-text">你买东西时会货比三家吗？</p>
+                <div class="options">
+                    <div class="option" data-value="1" onclick="selectOption(3, 1)">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">每次都比，哪个便宜买哪个</span>
+                        <span class="option-score">1 分</span>
+                    </div>
+                    <div class="option" data-value="2" onclick="selectOption(3, 2)">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">偶尔比一下</span>
+                        <span class="option-score">2 分</span>
+                    </div>
+                    <div class="option" data-value="3" onclick="selectOption(3, 3)">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">很少比，觉得差不多就行</span>
+                        <span class="option-score">3 分</span>
+                    </div>
+                    <div class="option" data-value="4" onclick="selectOption(3, 4)">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">从不比价，喜欢就买</span>
+                        <span class="option-score">4 分</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 问题4 -->
+            <div class="question-card" data-question="4">
+                <span class="question-number">第 4 题</span>
+                <p class="question-text">你有过因为"限时特惠"而冲动消费的经历吗？</p>
+                <div class="options">
+                    <div class="option" data-value="1" onclick="selectOption(4, 1)">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">从来没有</span>
+                        <span class="option-score">1 分</span>
+                    </div>
+                    <div class="option" data-value="2" onclick="selectOption(4, 2)">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">很少</span>
+                        <span class="option-score">2 分</span>
+                    </div>
+                    <div class="option" data-value="3" onclick="selectOption(4, 3)">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">经常</span>
+                        <span class="option-score">3 分</span>
+                    </div>
+                    <div class="option" data-value="4" onclick="selectOption(4, 4)">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">每次大促都会</span>
+                        <span class="option-score">4 分</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 问题5 -->
+            <div class="question-card" data-question="5">
+                <span class="question-number">第 5 题</span>
+                <p class="question-text">你会为了凑满减而买不需要的东西吗？</p>
+                <div class="options">
+                    <div class="option" data-value="1" onclick="selectOption(5, 1)">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">绝对不会</span>
+                        <span class="option-score">1 分</span>
+                    </div>
+                    <div class="option" data-value="2" onclick="selectOption(5, 2)">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">偶尔会</span>
+                        <span class="option-score">2 分</span>
+                    </div>
+                    <div class="option" data-value="3" onclick="selectOption(5, 3)">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">经常会</span>
+                        <span class="option-score">3 分</span>
+                    </div>
+                    <div class="option" data-value="4" onclick="selectOption(5, 4)">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">每次都凑</span>
+                        <span class="option-score">4 分</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="submit-btn" id="submitBtn" onclick="showResult()" disabled="">
+                查看测试结果
+            </button>
+
+            <div class="score-legend">
+                <h3>📊 评分标准</h3>
+                <div class="score-item">
+                    <span>5-8 分</span>
+                    <span class="score-range">🌿 羊毛党</span>
+                </div>
+                <div class="score-item">
+                    <span>9-12 分</span>
+                    <span class="score-range">💰 理性消费者</span>
+                </div>
+                <div class="score-item">
+                    <span>13-16 分</span>
+                    <span class="score-range">🎯 优质韭菜</span>
+                </div>
+                <div class="score-item">
+                    <span>17-20 分</span>
+                    <span class="score-range">💸 冤大头</span>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>618 消费类型测试 · 仅供参考娱乐</p>
+            </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div class="result-page" id="resultPage">
+            <div class="header-decoration">
+                <span style="color: #4a9eff;">测试结果</span>
+            </div>
+
+            <div class="hero-section">
+                <div class="result-label">你的总分</div>
+                <div class="result-total" id="totalScore">0</div>
+                <div class="result-emoji" id="resultEmoji">🌿</div>
+                <div class="result-type" id="resultType">羊毛党</div>
+            </div>
+
+            <div class="result-description" id="resultDescription">
+                <!-- 动态填充 -->
+            </div>
+
+            <div class="result-tip" id="resultTip">
+                <!-- 动态填充 -->
+            </div>
+
+            <button class="restart-btn" onclick="restartTest()">
+                重新测试
+            </button>
+            <button class="back-home-btn" onclick="goHome()">
+                返回首页
+            </button>
+
+            <div class="footer">
+                <p>618 消费类型测试 · 仅供参考娱乐</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const answers = {};
+        const totalQuestions = 5;
+
+        // 生成粒子
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        const resultData = {
+            '羊毛党': {
+                emoji: '🌿',
+                description: '平台最讨厌的人，给你发多少优惠券你都不花钱，还天天想着薅平台羊毛。平台会把你标记为"低价值用户"，几乎不会给你发大额优惠券。',
+                tip: '💡 建议：继续保持理性！但偶尔也可以犒劳一下自己哦～'
+            },
+            '理性消费者': {
+                emoji: '💰',
+                description: '平台的基本盘，会花钱但不会乱花钱。平台会给你发一些中等额度的优惠券，吸引你正常消费。',
+                tip: '💡 建议：你已经很棒了！记住：需要的才是值得的。'
+            },
+            '优质韭菜': {
+                emoji: '🎯',
+                description: '平台最喜欢的人，容易被营销活动影响，愿意为了优惠而消费。平台会给你发大量的优惠券和推送，想尽办法让你多花钱。',
+                tip: '💡 建议：下单前三思！问问自己：这是需要还是想要？'
+            },
+            '冤大头': {
+                emoji: '💸',
+                description: '平台的VIP客户，对价格不敏感，消费能力强。平台不仅不会给你发大额优惠券，反而可能会给你定更高的价格，也就是我们常说的"大数据杀熟"。',
+                tip: '💡 建议：是时候觉醒了！试试用比价插件，看看你是否真的买到了最低价。'
+            }
+        };
+
+        function startTest() {
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('quizPage').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            document.getElementById('resultPage').classList.remove('active');
+            document.getElementById('quizPage').classList.remove('active');
+            document.getElementById('homePage').style.display = 'flex';
+            // 重置答案
+            for (let i = 1; i <= totalQuestions; i++) {
+                delete answers[i];
+            }
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('progressText').textContent = '第 1/5 题';
+        }
+
+        function selectOption(questionNum, value) {
+            answers[questionNum] = value;
+
+            const questionCard = document.querySelector(`[data-question="${questionNum}"]`);
+            const options = questionCard.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            questionCard.querySelector(`[data-value="${value}"]`).classList.add('selected');
+
+            updateProgress();
+            checkAllAnswered();
+        }
+
+        function updateProgress() {
+            const answeredCount = Object.keys(answers).length;
+            const progress = (answeredCount / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `第 ${Math.min(answeredCount + 1, totalQuestions)}/${totalQuestions} 题`;
+        }
+
+        function checkAllAnswered() {
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = Object.keys(answers).length < totalQuestions;
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            for (let i = 1; i <= totalQuestions; i++) {
+                total += answers[i] || 0;
+            }
+            return total;
+        }
+
+        function getResultType(total) {
+            if (total <= 8) return '羊毛党';
+            if (total <= 12) return '理性消费者';
+            if (total <= 16) return '优质韭菜';
+            return '冤大头';
+        }
+
+        function showResult() {
+            const total = calculateTotal();
+            const type = getResultType(total);
+
+            document.getElementById('totalScore').textContent = total;
+            document.getElementById('resultEmoji').textContent = resultData[type].emoji;
+
+            const typeEl = document.getElementById('resultType');
+            typeEl.textContent = type;
+            typeEl.className = 'result-type ' + type;
+
+            document.getElementById('resultDescription').textContent = resultData[type].description;
+            document.getElementById('resultTip').textContent = resultData[type].tip;
+
+            document.getElementById('quizPage').classList.remove('active');
+            document.getElementById('resultPage').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartTest() {
+            for (let i = 1; i <= totalQuestions; i++) {
+                delete answers[i];
+            }
+
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('progressText').textContent = '第 1/5 题';
+
+            document.getElementById('resultPage').classList.remove('active');
+            document.getElementById('quizPage').classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+
+</body></html>
